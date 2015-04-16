@@ -5,11 +5,23 @@ A limited number of routes are available but there is scope for more - particula
 ###Current routes###
 
 - `/api/v1/articles/doi/`
-- `/api/v1/references/free/`
 - `/api/v1/journals/title/`
 
 ###What you get from them###
 
+`/api/v1/articles/doi/` accepts a doi and returns all the data for that doi
+
+Example: <https://pmc-ref.herokuapp.com/api/v1/articles/doi/10.1038%2Fnature10158>
+
+To return just the references that are free to access append `?references=free`
+
+Example: <https://pmc-ref.herokuapp.com/api/v1/articles/doi/10.1038%2Fnature10158?references=free>
+
+`/api/v1/journals/title/` accepts a journal title and returns the articles published in that journal.
+
+Example: <https://pmc-ref.herokuapp.com/api/v1/journals/title/Nature>
+
+Journal titles are stored using their ISO abbreviation. A list of journals and their ISO abbreviations is [hosted here](http://www.ncbi.nlm.nih.gov/books/NBK3827/table/pubmedhelp.pubmedhelptable45/) by [ncbi.nih.gov](http://www.ncbi.nlm.nih.gov/) in various formats.
 
 ###Suggestions###
 
