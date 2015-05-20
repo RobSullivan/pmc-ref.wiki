@@ -19,3 +19,7 @@ From this starting point...TODO
 ###How is the data processed?
 
 TODO
+
+###What can go wrong?
+
+Massive TODO
