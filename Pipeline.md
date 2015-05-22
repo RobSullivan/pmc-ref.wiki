@@ -52,6 +52,16 @@ Next the document object is checked by the `validate` method for any undefined p
 
 The `updateDocument` method adds the document to the database.
 
+Once all the article data has been collected the `free_access` field can be set in the mongo shell by checking for a pmcid field and setting the `free_access` field to true.
+
+    db.articlemodels.find({pmcid:{$exists:true}}).forEach(
+        function(article){
+             article.free_access = true;
+             db.articlemodels.save(article)
+             }
+    )
+            
+
 ####Collecting citation data
 
 TODO
