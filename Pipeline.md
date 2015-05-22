@@ -30,15 +30,15 @@ On typing `node batchReferencesCollect` from the pipeline directory the followin
 
 3.    The XML response (an example is [here](http://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pubmed&id=20740005)) is passed to `referencesExist` and checked for a LinkName called pubmed_pubmed_refs. If found the Links are returned and the watefall carries on, if not then False is returned and the pmid is added to the ignorePmid array and the waterfall chain is broken at this point. After the set interval it starts back again at step 1.
 
-4. The pmids from pubmed_pubmed_refs Links are then extracted into a pmids array.
+4. The pmids from pubmed_pubmed_refs Links are then extracted into a pmids array in the `parseResponse` method.
 
-5. The pmids are then added to the database or updated if it already exists. As each pmid is added or updated the ObjectId of the original document is added to the is_ref_of (really should be called citations) field of of the document we are updating or adding. This is for the next step of populating the references field of the original document.
+5. The pmids are then added to the database or updated if it already exists in the `upsertDocs` method. As each pmid is added or updated the ObjectId of the original document is added to the is_ref_of (really should be called citations) field of of the document we are updating or adding. This is for the next step of populating the references field of the original document.
 
-6. `populateReferences` is a method of `ArticleModel`.
+6. Finally the `populateReferences` method of `ArticleModel` is called. This method searches for all documents that have the ObjectId of the original article in the is_ref_of field and adds the ObjectIds from the results (the documents that were added in the previous step) to the references field of the original document. The reference_count field is also updated at this point.
 
-###How is the data processed?
+####Collecting article data
 
-TODO
+Now that we have the pmids of an article's references we can retrieve the article data (title, author, journal, doi) and the all important pmcid from PubMed too. 
 
 ###What can go wrong?
 
