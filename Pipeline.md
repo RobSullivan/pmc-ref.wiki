@@ -22,7 +22,15 @@ From this starting point either the full article data (title, author, doi, year)
 
 `update_references` instantiates an instance of a ReferencesController and uses the `async.waterfall` function to to organise the callbacks.
 
-To collect references the `cd` into the pipeline directory
+On typing `node batchReferencesCollect` from the pipeline directory the following things happen.
+
+1.    `update_references` starts by calling the `getPmid` method of `referencesController` which queries the database for a document that matches the following conditions: the size of the reference array is zero and the pmid isn't in the ignorePmid array. A pmid is ignored if it's value is zero or if the request to PubMed comes back saying there are no references. The ignorePmid array allows the getPmid query to find the next pmid.
+
+2.    `fetchReferences` takes the pmid and adds it to the options object used by the request call and a request is made to `http://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?`
+
+3.    The XML response (an example is [here](http://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=pubmed&db=pubmed&id=20740005)) is passed to `referencesExist` and checked for a LinkName called pubmed_pubmed_refs. If found the Links are returned and the watefall carries on, if not then False is returned and the pmid is added to the ignorePmid array and the waterfall chain is broken at this point. After the set interval it starts back again at step 1.
+
+4. The pmids from pubmed_pubmed_refs Links are then extracted into a pmids array.
 
 ###How is the data processed?
 
