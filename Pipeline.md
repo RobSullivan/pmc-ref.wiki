@@ -32,6 +32,10 @@ On typing `node batchReferencesCollect` from the pipeline directory the followin
 
 4. The pmids from pubmed_pubmed_refs Links are then extracted into a pmids array.
 
+5. The pmids are then added to the database or updated if it already exists. As each pmid is added or updated the ObjectId of the original document is added to the is_ref_of (really should be called citations) field of of the document we are updating or adding. This is for the next step of populating the references field of the original document.
+
+6. `populateReferences` is a method of `ArticleModel`.
+
 ###How is the data processed?
 
 TODO
