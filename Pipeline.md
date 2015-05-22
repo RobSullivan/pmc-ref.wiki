@@ -46,7 +46,7 @@ Like in collecting references the `articleData` "helper" function uses an instan
 
 1. gets a pmid that doesn't have a title field and therefore no data
 2. fetches the article data and checks if the journal title already exists in the journals collection.
-3. turns it into a hash object (which might not be a good idea - needs more research) 
+3. turns the [XML response](http://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24800237&retmode=xml) it into a hash object (which might not be a good idea - needs more research) 
 
 Next the document object is checked by the `validate` method for any undefined properties. This is not a MongoDB validation but one that iterates over the object deleting properties that are undefined so that MongoDB doesn't throw any errors. No log is kept of properties that come back as undefined and are deleted prior to uploading to database. This might cause a problem with step one of `createDocument`.
 
